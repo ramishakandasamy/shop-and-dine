@@ -24,8 +24,7 @@ class ProductAdmin(admin.ModelAdmin):
 
 @admin.register(Restaurant)
 class RestaurantAdmin(admin.ModelAdmin):
-    list_display = ('name', 'cuisine', 'rating', 'address')
-    list_filter = ('cuisine',)
+    list_display = ('name', 'cuisine', 'rating')
     search_fields = ('name', 'cuisine', 'address')
     inlines = [MenuItemInline]
 
@@ -39,7 +38,14 @@ class MenuItemAdmin(admin.ModelAdmin):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-    list_display = ('id', 'user', 'total_amount', 'status', 'payment_method', 'created_at')
-    list_filter = ('status', 'payment_method')
-    search_fields = ('user__username', 'delivery_address')
+    list_display = ('id', 'user', 'total_amount', 'status', 'created_at')
+    list_filter = ('status',)
+    search_fields = ('user__username', 'user__email')
     inlines = [OrderItemInline]
+
+
+@admin.register(OrderItem)
+class OrderItemAdmin(admin.ModelAdmin):
+    list_display = ('order', 'item_type', 'item_name', 'price', 'quantity')
+    list_filter = ('item_type',)
+    search_fields = ('item_name',)
