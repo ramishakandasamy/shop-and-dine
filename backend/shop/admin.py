@@ -1,3 +1,5 @@
+# pyright: reportMissingModuleSource=false
+
 from django.contrib import admin
 from .models import Product, Restaurant, MenuItem, Order, OrderItem
 
